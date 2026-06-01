@@ -1,16 +1,16 @@
 <?php
 
-namespace Bello\ValidationSdk;
+namespace Luhnify\ValidationSdk;
 
 use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Exception\ClientException;
-use Bello\ValidationSdk\Exceptions\ApiException;
-use Bello\ValidationSdk\Exceptions\ApiUsageLimitExceededException;
-use Bello\ValidationSdk\Exceptions\DocumentValidationException;
+use Luhnify\ValidationSdk\Exceptions\ApiException;
+use Luhnify\ValidationSdk\Exceptions\ApiUsageLimitExceededException;
+use Luhnify\ValidationSdk\Exceptions\DocumentValidationException;
 
 class ValidationClient
 {
-    private const string BASE_URL = 'https://api.tuempresa.com/v1';
+    private const string BASE_URL = 'https://api.luhnify.com/v1';
 
     private GuzzleClient $httpClient;
     private string $apiKey;
@@ -30,8 +30,11 @@ class ValidationClient
     public function validateDocument(string $countryCode, string $documentType, string $documentNumber): array
     {
         try {
-            $response = $this->httpClient->post('validate-document', [
-                'headers' => ['Authorization' => 'Bearer ' . $this->apiKey],
+            $response = $this->httpClient->post('validate', [
+                'headers' => [
+                    'Accept' => 'application/json',
+                    'X-API-KEY' => $this->apiKey
+                ],
                 'json' => [
                     'country_code' => $countryCode,
                     'document_type' => $documentType,

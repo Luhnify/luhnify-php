@@ -1,11 +1,11 @@
 <?php
 
-namespace Bello\ValidationSdk\Tests;
+namespace Luhnify\ValidationSdk\Tests;
 
 use PHPUnit\Framework\TestCase;
-use Bello\ValidationSdk\ValidationClient;
-use Bello\ValidationSdk\Exceptions\DocumentValidationException;
-use Bello\ValidationSdk\Exceptions\ApiUsageLimitExceededException;
+use Luhnify\ValidationSdk\ValidationClient;
+use Luhnify\ValidationSdk\Exceptions\DocumentValidationException;
+use Luhnify\ValidationSdk\Exceptions\ApiUsageLimitExceededException;
 
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;

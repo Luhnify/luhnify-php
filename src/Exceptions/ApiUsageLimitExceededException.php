@@ -1,5 +1,5 @@
 <?php
 
-namespace Bello\ValidationSdk\Exceptions;
+namespace Luhnify\ValidationSdk\Exceptions;
 
 class ApiUsageLimitExceededException extends ApiException {}

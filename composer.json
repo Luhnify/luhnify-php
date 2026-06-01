@@ -1,8 +1,16 @@
 {
-    "name": "bello/validation-sdk",
-    "description": "PHP SDK for validation API",
+    "name": "luhnify/luhnify-php",
+    "description": "Official Luhnify SDK for PHP",
     "type": "library",
+    "license": "MIT",
+    "minimum-stability": "stable",
+    "authors": [
+        {
+            "name": "Jose Luis Bermejo"
+        }
+    ],
     "require": {
+        "php": ">=8.0",
         "guzzlehttp/guzzle": "^7.0"
     },
     "require-dev": {
@@ -11,21 +19,26 @@
         "illuminate/support": "^9.0 || ^10.0 || ^11.0",
         "orchestra/testbench": "^7.0"
     },
-    "autoload-dev": {
-        "psr-4": {
-            "Bello\\ValidationSdk\\Tests\\": "tests/"
-        }
-    },
-    "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Bello\\ValidationSdk\\": "src/"
+            "Luhnify\\ValidationSdk\\": "src/"
         }
     },
-    "authors": [
-        {
-            "name": "Jose Luis Bermejo"
+    "autoload-dev": {
+        "psr-4": {
+            "Luhnify\\ValidationSdk\\Tests\\": "tests/"
         }
-    ],
-    "minimum-stability": "stable"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Luhnify\\ValidationSdk\\LuhnifyServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "post-package-install": [
+            "Luhnify\\ValidationSdk\\Installer::postInstall"
+        ]
+    }
 }

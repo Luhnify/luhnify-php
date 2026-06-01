@@ -1,10 +1,10 @@
 <?php
 
-namespace Bello\ValidationSdk\Tests;
+namespace Luhnify\ValidationSdk\Tests;
 
 use Orchestra\Testbench\TestCase;
-use Bello\ValidationSdk\ValidationClient;
-use Bello\ValidationSdk\Laravel\ValidationSdkServiceProvider;
+use Luhnify\ValidationSdk\ValidationClient;
+use Luhnify\ValidationSdk\Laravel\ValidationSdkServiceProvider;
 
 class LaravelIntegrationTest extends TestCase
 {
@@ -17,9 +17,9 @@ class LaravelIntegrationTest extends TestCase
 
     protected function getEnvironmentSetUp($app): void
     {
-        $app['config']->set('services.formlex.key', 'TEST_CONFIG_KEY');
+        $app['config']->set('services.luhnify.key', 'TEST_CONFIG_KEY');
 
-        putenv('FORMLEX_API_KEY=TEST_ENV_KEY');
+        putenv('LUHNIFY_API_KEY=TEST_ENV_KEY');
     }
 
     /**
@@ -27,12 +27,12 @@ class LaravelIntegrationTest extends TestCase
      */
     public function the_client_is_registered_as_a_singleton_and_alias(): void
     {
-        $this->assertTrue($this->app->bound('formlex.validation'));
+        $this->assertTrue($this->app->bound('luhnify.validation'));
 
-        $this->assertInstanceOf(ValidationClient::class, $this->app->make('formlex.validation'));
+        $this->assertInstanceOf(ValidationClient::class, $this->app->make('luhnify.validation'));
 
-        $client1 = $this->app->make('formlex.validation');
-        $client2 = $this->app->make('formlex.validation');
+        $client1 = $this->app->make('luhnify.validation');
+        $client2 = $this->app->make('luhnify.validation');
 
         $this->assertSame($client1, $client2);
     }

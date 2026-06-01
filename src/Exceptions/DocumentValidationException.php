@@ -1,6 +1,6 @@
 <?php
 
-namespace Bello\ValidationSdk\Exceptions;
+namespace Luhnify\ValidationSdk\Exceptions;
 
 class DocumentValidationException extends ApiException
 {
