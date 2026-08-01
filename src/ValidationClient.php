@@ -10,7 +10,7 @@ use Luhnify\ValidationSdk\Exceptions\DocumentValidationException;
 
 class ValidationClient
 {
-    private const string BASE_URL = 'https://api.luhnify.com/v1';
+    private const string BASE_URL = 'https://luhnify.com/api/v1';
 
     private GuzzleClient $httpClient;
     private string $apiKey;
